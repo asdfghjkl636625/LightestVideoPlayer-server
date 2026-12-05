@@ -1,2 +1,10 @@
 Set sh = CreateObject("WScript.Shell")
-sh.Run """python"" ""C:\path\lvp_server.py""", 0, False
+Set fso = CreateObject("Scripting.FileSystemObject")
+
+' Run from a writable directory (avoid C:\Windows\System32)
+sh.CurrentDirectory = sh.ExpandEnvironmentStrings("%USERPROFILE%")
+
+' Locate lvp_server.py next to this script
+script = fso.BuildPath(fso.GetParentFolderName(WScript.ScriptFullName), "lvp_server.py")
+
+sh.Run """python"" """ & script & """", 0, False
