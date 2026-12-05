@@ -29,6 +29,9 @@ python lvp_server.py --port 8765
 
 ## Auto-Start on Windows
 
-1. Open `start_lvp_server.vbs` and replace `C:\path\lvp_server.py` with the actual path to `lvp_server.py`.
-2. Press `Win + R`, enter `shell:startup`, and press Enter.
-3. Place `start_lvp_server.vbs` in the opened Startup folder.
+1. Keep `start_lvp_server.vbs` and `lvp_server.py` in the same folder.
+2. Right-click `start_lvp_server.vbs` and choose **Create shortcut** (on Windows 11: **Show more options** → **Create shortcut**).
+3. Press `Win + R`, enter `shell:startup`, and press Enter.
+4. Move the shortcut into the opened Startup folder.
+
+Place the **shortcut**, not the `.vbs` file itself, in the Startup folder. The script looks for `lvp_server.py` next to its own location, so copying the `.vbs` there would break it.
